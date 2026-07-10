@@ -1,0 +1,30 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.02em;
+  padding: 0.3em 0.7em;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--panel-raised);
+  color: var(--paper-dim);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.tag--signal {
+  border-color: rgba(232, 163, 61, 0.35);
+  color: var(--signal);
+  background: rgba(232, 163, 61, 0.08);
+}
+
+.tag--cyan {
+  border-color: rgba(95, 184, 176, 0.35);
+  color: var(--cyan);
+  background: rgba(95, 184, 176, 0.08);
+}
+
+.tag--dim {
+  color: var(--paper-dimmer);
+}

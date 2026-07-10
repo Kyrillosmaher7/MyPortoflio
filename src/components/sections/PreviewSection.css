@@ -1,0 +1,32 @@
+.preview-section__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.preview-section__view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--signal);
+  white-space: nowrap;
+  padding-bottom: 0.5rem;
+  transition: gap var(--dur-fast) var(--ease-signal);
+}
+
+.preview-section__view-all:hover {
+  gap: 0.65em;
+}
+
+.preview-section__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}

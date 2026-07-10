@@ -1,0 +1,212 @@
+/* ============================================================
+   DESIGN TOKENS
+   Direction: "Signal Console" — a research-instrument reading,
+   not a generic dark-mode AI portfolio. The signature element
+   is a live waveform/spectrogram motif that threads through the
+   hero, section dividers, and card hovers — literalizing speech
+   recognition as the page's organizing visual idea.
+   ============================================================ */
+
+:root {
+  /* ---- Color: named, deliberate, not a stock dark+neon pair ---- */
+  --ink: #0B0E0C;            /* near-black, slightly green-cast, like an oscilloscope housing */
+  --panel: #111512;          /* card / panel surface */
+  --panel-raised: #161B17;   /* hovered / raised surface */
+  --line: #232B25;           /* hairline borders on dark */
+  --line-soft: #1A201C;
+
+  --paper: #F3F1E9;          /* warm instrument-paper white, used sparingly for high-contrast text */
+  --paper-dim: #C9C7BC;      /* secondary text on dark */
+  --paper-dimmer: #8C8A80;   /* tertiary / meta text */
+
+  --signal: #E8A33D;         /* phosphor amber — the primary accent, like a VU meter needle */
+  --signal-dim: #B97F2A;
+  --cyan: #5FB8B0;           /* secondary accent — spectrogram cool tone, used for "live/industry" tags */
+  --alert: #C75C4A;          /* used sparingly: status, errors */
+
+  /* ---- Type: characterful pairing, used with restraint ---- */
+  --font-display: 'Space Grotesk', 'Arial Narrow', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* ---- Scale ---- */
+  --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.85rem);
+  --step-0: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+  --step-1: clamp(1.15rem, 1.1rem + 0.3vw, 1.35rem);
+  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 1.9rem);
+  --step-3: clamp(2rem, 1.6rem + 1.8vw, 2.8rem);
+  --step-4: clamp(2.6rem, 2rem + 3vw, 4.2rem);
+  --step-5: clamp(3.4rem, 2.4rem + 5vw, 6rem);
+
+  /* ---- Layout ---- */
+  --container: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* ---- Motion ---- */
+  --ease-signal: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.18s;
+  --dur-med: 0.4s;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* visible keyboard focus, always */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---- Utility: container ---- */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ---- Utility: mono data label (instrument-readout feel) ---- */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper-dimmer);
+  margin-bottom: 0.9rem;
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 3px rgba(232, 163, 61, 0.15);
+}
+
+.section-title {
+  font-size: var(--step-3);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.section-sub {
+  color: var(--paper-dim);
+  font-size: var(--step-1);
+  max-width: 56ch;
+  font-weight: 400;
+}
+
+.section {
+  padding: clamp(4rem, 9vw, 7.5rem) 0;
+  position: relative;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line) 15%, var(--line) 85%, transparent);
+  border: none;
+  margin: 0;
+}
+
+/* scrollbar — small, console-like touch, not load-bearing */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--signal-dim);
+}
+
+/* selection */
+::selection {
+  background: var(--signal);
+  color: var(--ink);
+}

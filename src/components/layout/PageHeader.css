@@ -1,0 +1,17 @@
+.page-header {
+  padding: clamp(3rem, 7vw, 5rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.page-header__title {
+  font-size: var(--step-4);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  max-width: 22ch;
+}
+
+.page-header__sub {
+  color: var(--paper-dim);
+  font-size: var(--step-1);
+  max-width: 60ch;
+  margin-bottom: 2.5rem;
+}

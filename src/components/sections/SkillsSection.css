@@ -1,0 +1,23 @@
+.skills-section__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.25rem 2rem;
+  margin-top: 2.5rem;
+}
+
+.skills-section__group-title {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--paper-dimmer);
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.skills-section__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

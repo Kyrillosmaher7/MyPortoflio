@@ -1,0 +1,52 @@
+.contact-cta__panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-cta__panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(95, 184, 176, 0.08), transparent 60%);
+  pointer-events: none;
+}
+
+.contact-cta__title {
+  font-size: var(--step-3);
+  font-weight: 600;
+  max-width: 26ch;
+}
+
+.contact-cta__sub {
+  color: var(--paper-dim);
+  max-width: 48ch;
+}
+
+.contact-cta__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: var(--step--1);
+  background: var(--signal);
+  color: var(--ink);
+  padding: 0.85em 1.6em;
+  border-radius: var(--radius-sm);
+  transition: background var(--dur-fast) var(--ease-signal);
+}
+
+.contact-cta__link:hover {
+  background: var(--paper);
+}

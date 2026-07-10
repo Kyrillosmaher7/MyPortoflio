@@ -1,0 +1,49 @@
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.waveform__bar {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  transform-origin: center;
+  opacity: 0.85;
+}
+
+.waveform--hero {
+  height: 64px;
+  align-items: center;
+  gap: 4px;
+}
+
+.waveform--hero .waveform__bar {
+  width: 4px;
+  opacity: 0.9;
+}
+
+.waveform--divider {
+  height: 28px;
+  opacity: 0.5;
+}
+
+.waveform--divider .waveform__bar {
+  width: 2.5px;
+}
+
+.waveform--inline {
+  height: 16px;
+  gap: 2px;
+}
+
+.waveform--inline .waveform__bar {
+  width: 2px;
+}
+
+@media (max-width: 640px) {
+  .waveform--hero {
+    height: 44px;
+  }
+}
